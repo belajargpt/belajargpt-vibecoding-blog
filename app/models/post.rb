@@ -3,6 +3,7 @@ class Post < ApplicationRecord
 
   has_rich_text :body
   has_one_attached :hero_image
+  has_many :comments, dependent: :destroy
 
   enum :category, CATEGORIES.index_with(&:itself)
 
