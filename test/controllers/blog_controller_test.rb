@@ -74,6 +74,24 @@ class BlogControllerTest < ActionDispatch::IntegrationTest
     assert article_texts[1].include?("Budi")
   end
 
+  test "index card omits komentar segment when post has zero comments" do
+    create_published(title: "Zero Comments Card")
+    get blog_path
+    assert_response :success
+    assert_no_match(/komentar/i, response.body)
+  end
+
+  test "index card shows N komentar when post has comments" do
+    post = create_published(title: "Commented Card")
+    post.comments.create!(name: "A", body: "body a")
+    post.comments.create!(name: "B", body: "body b")
+    post.comments.create!(name: "C", body: "body c")
+
+    get blog_path
+    assert_response :success
+    assert_match(/3 komentar/, response.body)
+  end
+
   test "show escapes HTML in commenter name and body" do
     post = create_published(title: "XSS Guard Post")
     post.comments.create!(name: "<script>alert(1)</script>", body: "<img onerror=x>")
