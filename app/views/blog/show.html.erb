@@ -1,0 +1,36 @@
+<% content_for :title, "#{@post.title} — Pempek Musi" %>
+<% content_for :body_class, "blog" %>
+
+<div class="wrap">
+  <%= render "shared/site_nav" %>
+</div>
+
+<% if @post.hero_image.attached? %>
+  <div class="post-hero">
+    <%= image_tag @post.hero_image.variant(resize_to_fill: [ 1800, 770 ]), alt: @post.title %>
+  </div>
+<% end %>
+
+<article class="post-show">
+  <div class="post-meta">
+    <%= @post.category %>
+    <span class="date"><%= l(@post.published_at.to_date, format: :long) %></span>
+  </div>
+
+  <h1><%= @post.title %></h1>
+
+  <div class="post-body">
+    <%= @post.body %>
+  </div>
+</article>
+
+<section class="post-cta">
+  <h3>Lapar setelah baca? <em>Pesan sekarang.</em></h3>
+  <a href="<%= whatsapp_url("Halo Pempek Musi, saya baca artikel '#{@post.title}' dan mau pesan...") %>" class="btn" target="_blank" rel="noopener">
+    Pesan via WhatsApp →
+  </a>
+</section>
+
+<div class="wrap">
+  <%= render "shared/site_footer" %>
+</div>

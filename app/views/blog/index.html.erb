@@ -1,0 +1,35 @@
+<% content_for :title, "Blog — Pempek Musi" %>
+<% content_for :body_class, "blog" %>
+
+<div class="wrap">
+  <%= render "shared/site_nav" %>
+
+  <header>
+    <h1 class="blog-title">Cerita, resep, <em>& tradisi</em>.</h1>
+    <p class="blog-lede">Catatan dari dapur Pempek Musi — tentang ikan tenggiri yang kami pilih, cuko yang direbus enam jam, dan warisan rasa tiga generasi.</p>
+  </header>
+
+  <% if @posts.any? %>
+    <div class="post-grid">
+      <% @posts.each do |post| %>
+        <%= link_to blog_post_path(post.slug), class: "post-card" do %>
+          <div class="post-card-image">
+            <% if post.hero_image.attached? %>
+              <%= image_tag post.hero_image.variant(resize_to_fill: [ 800, 450 ]), alt: post.title %>
+            <% end %>
+          </div>
+          <div class="post-card-meta">
+            <%= post.category %>
+            <span class="date"><%= l(post.published_at.to_date, format: :long) %></span>
+          </div>
+          <h2><%= post.title %></h2>
+          <p><%= post.display_excerpt %></p>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="post-empty">Belum ada cerita. Sebentar lagi.</div>
+  <% end %>
+
+  <%= render "shared/site_footer" %>
+</div>
