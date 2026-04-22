@@ -1,0 +1,61 @@
+<% if post.errors.any? %>
+  <div class="errors">
+    <strong><%= pluralize(post.errors.count, "error") %> prevented saving:</strong>
+    <ul>
+      <% post.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: [ :admin, post ], local: true, multipart: true, class: "post-form" do |f| %>
+  <label>Title
+    <%= f.text_field :title, required: true %>
+  </label>
+
+  <label>Slug <small style="color:#7A6652; font-weight:400;">(opsional — auto dari title kalau kosong. Jangan diubah setelah published.)</small>
+    <%= f.text_field :slug %>
+  </label>
+
+  <label>Category
+    <%= f.select :category, Post::CATEGORIES.map { |c| [ c.titleize, c ] }, { include_blank: "— pilih —" } %>
+  </label>
+
+  <label>Excerpt <small style="color:#7A6652; font-weight:400;">(opsional — auto dari body kalau kosong)</small>
+    <%= f.text_area :excerpt, rows: 2 %>
+  </label>
+
+  <label>Hero image
+    <%= f.file_field :hero_image, accept: "image/*" %>
+    <% if post.hero_image.attached? %>
+      <div style="margin-top:8px;">
+        <%= image_tag post.hero_image, style: "max-width:240px; border-radius:4px;" %>
+      </div>
+    <% end %>
+  </label>
+
+  <label>Body
+    <%= f.rich_text_area :body %>
+  </label>
+
+  <fieldset style="margin-top:32px; padding:16px; border:1px solid #e5e0d3; border-radius:6px;">
+    <legend style="font-weight:600;">SEO</legend>
+    <label>Meta title <small style="color:#7A6652; font-weight:400;">(opsional — fallback: title)</small>
+      <%= f.text_field :meta_title %>
+    </label>
+    <label>Meta description <small style="color:#7A6652; font-weight:400;">(opsional — fallback: excerpt)</small>
+      <%= f.text_area :meta_description, rows: 2 %>
+    </label>
+  </fieldset>
+
+  <div class="check-row">
+    <%= check_box_tag :"post[publish]", "1", post.published?, id: "post_publish" %>
+    <label for="post_publish" style="margin:0; font-weight:500;">Publish now</label>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit post.new_record? ? "Create post" : "Save changes", class: "btn" %>
+    <%= link_to "Cancel", admin_posts_path, class: "btn btn-ghost" %>
+  </div>
+<% end %>

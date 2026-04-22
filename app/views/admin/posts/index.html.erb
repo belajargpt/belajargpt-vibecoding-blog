@@ -1,0 +1,42 @@
+<% content_for :title, "Posts — Pempek Musi Admin" %>
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+  <h1 style="margin:0; font-size:28px;">Posts</h1>
+  <%= link_to "+ New post", new_admin_post_path, class: "btn" %>
+</div>
+
+<% if @posts.none? %>
+  <p style="color:#7A6652;">Belum ada post. <%= link_to "Tulis yang pertama", new_admin_post_path %>.</p>
+<% else %>
+  <table class="posts">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Updated</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @posts.each do |post| %>
+        <tr>
+          <td><strong><%= post.title %></strong><br><small style="color:#7A6652;"><%= post.slug %></small></td>
+          <td><%= post.category %></td>
+          <td>
+            <% if post.published? %>
+              <span class="badge badge-published">Published</span>
+            <% else %>
+              <span class="badge badge-draft">Draft</span>
+            <% end %>
+          </td>
+          <td><small><%= l(post.updated_at, format: :short) %></small></td>
+          <td style="text-align:right;">
+            <%= link_to "Edit", edit_admin_post_path(post), class: "btn btn-ghost" %>
+            <%= button_to "Delete", admin_post_path(post), method: :delete, class: "btn btn-danger", form: { data: { turbo_confirm: "Yakin hapus \"#{post.title}\"?" }, style: "display:inline;" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

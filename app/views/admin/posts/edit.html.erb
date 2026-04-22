@@ -1,0 +1,12 @@
+<% content_for :title, "Edit: #{@post.title} — Pempek Musi Admin" %>
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+  <h1 style="font-size:28px; margin:0;">Edit post</h1>
+  <% if @post.published? %>
+    <span class="badge badge-published">Published</span>
+  <% else %>
+    <span class="badge badge-draft">Draft</span>
+  <% end %>
+</div>
+
+<%= render "form", post: @post %>
