@@ -1,7 +1,7 @@
 <% if post.errors.any? %>
-  <div class="errors">
+  <div class="bg-red-50 border-l-[3px] border-terracotta-deep px-4 py-3 mb-4 text-sm">
     <strong><%= pluralize(post.errors.count, "error") %> prevented saving:</strong>
-    <ul>
+    <ul class="m-0 pl-5">
       <% post.errors.full_messages.each do |msg| %>
         <li><%= msg %></li>
       <% end %>
@@ -9,53 +9,84 @@
   </div>
 <% end %>
 
-<%= form_with model: [ :admin, post ], local: true, multipart: true, class: "post-form" do |f| %>
-  <label>Title
-    <%= f.text_field :title, required: true %>
+<%= form_with model: [ :admin, post ], local: true, multipart: true, class: "space-y-5" do |f| %>
+  <label class="block">
+    <span class="block text-sm font-medium mb-1.5">Title</span>
+    <%= f.text_field :title, required: true,
+          class: "block w-full px-3 py-2.5 border border-ink/20 rounded text-base bg-white focus:outline-none focus:border-terracotta" %>
   </label>
 
-  <label>Slug <small style="color:#7A6652; font-weight:400;">(opsional — auto dari title kalau kosong. Jangan diubah setelah published.)</small>
-    <%= f.text_field :slug %>
+  <label class="block">
+    <span class="block text-sm font-medium mb-1.5">
+      Slug
+      <small class="text-muted font-normal">(opsional — auto dari title kalau kosong. Jangan diubah setelah published.)</small>
+    </span>
+    <%= f.text_field :slug,
+          class: "block w-full px-3 py-2.5 border border-ink/20 rounded text-base bg-white focus:outline-none focus:border-terracotta" %>
   </label>
 
-  <label>Category
-    <%= f.select :category, Post::CATEGORIES.map { |c| [ c.titleize, c ] }, { include_blank: "— pilih —" } %>
+  <label class="block">
+    <span class="block text-sm font-medium mb-1.5">Category</span>
+    <%= f.select :category, Post::CATEGORIES.map { |c| [ c.titleize, c ] }, { include_blank: "— pilih —" },
+          class: "block w-full px-3 py-2.5 border border-ink/20 rounded text-base bg-white focus:outline-none focus:border-terracotta" %>
   </label>
 
-  <label>Excerpt <small style="color:#7A6652; font-weight:400;">(opsional — auto dari body kalau kosong)</small>
-    <%= f.text_area :excerpt, rows: 2 %>
+  <label class="block">
+    <span class="block text-sm font-medium mb-1.5">
+      Excerpt
+      <small class="text-muted font-normal">(opsional — auto dari body kalau kosong)</small>
+    </span>
+    <%= f.text_area :excerpt, rows: 2,
+          class: "block w-full px-3 py-2.5 border border-ink/20 rounded text-base bg-white focus:outline-none focus:border-terracotta" %>
   </label>
 
-  <label>Hero image
-    <%= f.file_field :hero_image, accept: "image/*" %>
+  <label class="block">
+    <span class="block text-sm font-medium mb-1.5">Hero image</span>
+    <%= f.file_field :hero_image, accept: "image/*", class: "block text-sm" %>
     <% if post.hero_image.attached? %>
-      <div style="margin-top:8px;">
-        <%= image_tag post.hero_image, style: "max-width:240px; border-radius:4px;" %>
+      <div class="mt-2">
+        <%= image_tag post.hero_image, class: "max-w-60 rounded" %>
       </div>
     <% end %>
   </label>
 
-  <label>Body
-    <%= f.rich_text_area :body %>
+  <label class="block">
+    <span class="block text-sm font-medium mb-1.5">Body</span>
+    <%= f.rich_text_area :body,
+          class: "block w-full min-h-80 px-3 py-3 border border-ink/20 rounded bg-white" %>
   </label>
 
-  <fieldset style="margin-top:32px; padding:16px; border:1px solid #e5e0d3; border-radius:6px;">
-    <legend style="font-weight:600;">SEO</legend>
-    <label>Meta title <small style="color:#7A6652; font-weight:400;">(opsional — fallback: title)</small>
-      <%= f.text_field :meta_title %>
+  <fieldset class="mt-8 p-4 border border-cuko/10 rounded-md">
+    <legend class="font-semibold px-1 text-sm">SEO</legend>
+
+    <label class="block mt-2">
+      <span class="block text-sm font-medium mb-1.5">
+        Meta title
+        <small class="text-muted font-normal">(opsional — fallback: title)</small>
+      </span>
+      <%= f.text_field :meta_title,
+            class: "block w-full px-3 py-2.5 border border-ink/20 rounded text-base bg-white focus:outline-none focus:border-terracotta" %>
     </label>
-    <label>Meta description <small style="color:#7A6652; font-weight:400;">(opsional — fallback: excerpt)</small>
-      <%= f.text_area :meta_description, rows: 2 %>
+
+    <label class="block mt-4">
+      <span class="block text-sm font-medium mb-1.5">
+        Meta description
+        <small class="text-muted font-normal">(opsional — fallback: excerpt)</small>
+      </span>
+      <%= f.text_area :meta_description, rows: 2,
+            class: "block w-full px-3 py-2.5 border border-ink/20 rounded text-base bg-white focus:outline-none focus:border-terracotta" %>
     </label>
   </fieldset>
 
-  <div class="check-row">
+  <div class="flex items-center gap-2 mt-4">
     <%= check_box_tag :"post[publish]", "1", post.published?, id: "post_publish" %>
-    <label for="post_publish" style="margin:0; font-weight:500;">Publish now</label>
+    <label for="post_publish" class="m-0 font-medium text-sm">Publish now</label>
   </div>
 
-  <div class="form-actions">
-    <%= f.submit post.new_record? ? "Create post" : "Save changes", class: "btn" %>
-    <%= link_to "Cancel", admin_posts_path, class: "btn btn-ghost" %>
+  <div class="flex flex-wrap items-center gap-3 mt-8">
+    <%= f.submit(post.new_record? ? "Create post" : "Save changes",
+          class: "inline-block bg-cuko text-cream px-4 md:px-5 py-2 md:py-2.5 rounded-md border-0 cursor-pointer text-sm") %>
+    <%= link_to "Cancel", admin_posts_path,
+          class: "inline-block bg-transparent text-ink border border-ink/20 hover:border-ink rounded-md px-4 md:px-5 py-2 md:py-2.5 no-underline text-sm" %>
   </div>
 <% end %>

@@ -8,49 +8,37 @@
     <%= yield :head %>
 
     <link rel="icon" href="/icon.png" type="image/png">
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
 
-    <style>
-      body { font-family: system-ui, sans-serif; background: #f6f5f1; color: #231309; margin: 0; }
-      .admin-wrap { max-width: 960px; margin: 0 auto; padding: 24px; }
-      .admin-nav { display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid #e5e0d3; margin-bottom:32px; }
-      .admin-nav a { color:#231309; text-decoration:none; margin-right:16px; }
-      .admin-nav .brand { font-weight:600; color:#B8411E; }
-      .btn { display:inline-block; background:#2E1810; color:#F5EEDD; padding:10px 18px; border-radius:6px; text-decoration:none; border:0; cursor:pointer; font-size:14px; }
-      .btn-ghost { background:transparent; color:#231309; border:1px solid rgba(35,19,9,.2); }
-      .btn-danger { background:#8F2F14; }
-      .flash { background:#fef6e6; border-left:3px solid #B8893A; padding:12px 16px; margin-bottom:24px; }
-      .badge { display:inline-block; font-size:11px; padding:3px 8px; border-radius:999px; letter-spacing:.05em; text-transform:uppercase; }
-      .badge-published { background:#dde8d5; color:#2c4a1f; }
-      .badge-draft { background:#eee7d3; color:#7A6652; }
-      table.posts { width:100%; border-collapse: collapse; }
-      table.posts th, table.posts td { text-align:left; padding:12px 8px; border-bottom:1px solid #eae4d3; }
-      form.post-form label { display:block; margin-top:20px; font-weight:500; font-size:13px; }
-      form.post-form input[type=text], form.post-form input[type=datetime-local], form.post-form select, form.post-form textarea {
-        width:100%; padding:10px; border:1px solid #d5cdb8; border-radius:4px; font-size:15px; background:white; font-family:inherit;
-      }
-      form.post-form trix-editor { min-height: 320px; background:white; border:1px solid #d5cdb8; border-radius:4px; padding:12px; }
-      .errors { background:#fbe9e4; border-left:3px solid #8F2F14; padding:12px 16px; margin-bottom:16px; }
-      .errors ul { margin:0; padding-left:20px; }
-      .form-actions { margin-top:32px; display:flex; gap:12px; align-items:center; }
-      .check-row { margin-top:16px; display:flex; gap:8px; align-items:center; }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "actiontext", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <div class="admin-wrap">
-      <nav class="admin-nav">
-        <div>
-          <a href="<%= admin_posts_path %>" class="brand">Pempek Musi Admin</a>
-          <a href="<%= admin_posts_path %>">Posts</a>
-          <a href="<%= root_path %>" target="_blank" rel="noopener">View site ↗</a>
+  <body class="font-sans bg-cream-soft text-ink antialiased">
+    <div class="max-w-5xl mx-auto p-5 md:p-6">
+      <nav class="flex flex-wrap gap-4 justify-between items-center pb-4 border-b border-cuko/10 mb-8">
+        <div class="flex flex-wrap items-center gap-4">
+          <%= link_to "Pempek Musi Admin", admin_posts_path,
+                class: "font-semibold text-terracotta no-underline" %>
+          <%= link_to "Posts", admin_posts_path,
+                class: "text-ink no-underline hover:text-terracotta" %>
+          <%= link_to root_path, target: "_blank", rel: "noopener",
+                class: "text-ink no-underline hover:text-terracotta" do %>
+            View site ↗
+          <% end %>
         </div>
-        <%= button_to "Logout", session_path, method: :delete, class: "btn btn-ghost" %>
+        <%= button_to "Logout", session_path, method: :delete,
+              class: "inline-block bg-transparent text-ink border border-ink/20 hover:border-ink rounded-md px-4 py-2 text-sm cursor-pointer" %>
       </nav>
 
       <% if notice %>
-        <div class="flash"><%= notice %></div>
+        <div class="bg-gold/10 border-l-[3px] border-gold px-4 py-3 mb-6 text-sm">
+          <%= notice %>
+        </div>
       <% end %>
 
       <%= yield %>

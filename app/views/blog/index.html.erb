@@ -1,34 +1,44 @@
 <% content_for :title, "Blog — Pempek Musi" %>
-<% content_for :body_class, "blog" %>
 
-<div class="wrap">
+<div class="max-w-6xl mx-auto px-5 md:px-8">
   <%= render "shared/site_nav" %>
 
-  <header>
-    <h1 class="blog-title">Cerita, resep, <em>& tradisi</em>.</h1>
-    <p class="blog-lede">Catatan dari dapur Pempek Musi — tentang ikan tenggiri yang kami pilih, cuko yang direbus enam jam, dan warisan rasa tiga generasi.</p>
+  <header class="mt-10 md:mt-12 mb-12 md:mb-16">
+    <h1 class="font-serif font-light text-5xl md:text-6xl lg:text-7xl xl:text-8xl leading-none tracking-tight text-cuko mb-4">
+      Cerita, resep, <em class="italic text-terracotta">& tradisi</em>.
+    </h1>
+    <p class="text-muted text-base md:text-lg max-w-xl">
+      Catatan dari dapur Pempek Musi — tentang ikan tenggiri yang kami pilih, cuko yang direbus enam jam, dan warisan rasa tiga generasi.
+    </p>
   </header>
 
   <% if @posts.any? %>
-    <div class="post-grid">
+    <div class="grid md:grid-cols-2 gap-x-10 gap-y-12 mb-20 md:mb-24">
       <% @posts.each do |post| %>
-        <%= link_to blog_post_path(post.slug), class: "post-card" do %>
-          <div class="post-card-image">
+        <%= link_to blog_post_path(post.slug),
+              class: "group block no-underline text-inherit transition-transform duration-300 hover:-translate-y-1" do %>
+          <div class="aspect-[16/9] bg-[#eae0c8] rounded overflow-hidden mb-4">
             <% if post.hero_image.attached? %>
-              <%= image_tag post.hero_image.variant(resize_to_fill: [ 800, 450 ]), alt: post.title %>
+              <%= image_tag post.hero_image.variant(resize_to_fill: [ 800, 450 ]),
+                    alt: post.title,
+                    class: "w-full h-full object-cover block" %>
             <% end %>
           </div>
-          <div class="post-card-meta">
+          <div class="text-xs uppercase tracking-[0.22em] text-terracotta mb-2">
             <%= post.category %>
-            <span class="date"><%= l(post.published_at.to_date, format: :long) %></span>
+            <span class="text-muted ml-3 normal-case tracking-normal"><%= l(post.published_at.to_date, format: :long) %></span>
           </div>
-          <h2><%= post.title %></h2>
-          <p><%= post.display_excerpt %></p>
+          <h2 class="font-serif font-normal text-2xl md:text-3xl leading-tight tracking-tight text-cuko mb-2.5">
+            <%= post.title %>
+          </h2>
+          <p class="text-muted text-sm md:text-base m-0"><%= post.display_excerpt %></p>
         <% end %>
       <% end %>
     </div>
   <% else %>
-    <div class="post-empty">Belum ada cerita. Sebentar lagi.</div>
+    <div class="py-20 text-center text-muted font-serif text-xl md:text-2xl italic">
+      Belum ada cerita. Sebentar lagi.
+    </div>
   <% end %>
 
   <%= render "shared/site_footer" %>

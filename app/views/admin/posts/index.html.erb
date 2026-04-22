@@ -1,42 +1,57 @@
 <% content_for :title, "Posts — Pempek Musi Admin" %>
 
-<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
-  <h1 style="margin:0; font-size:28px;">Posts</h1>
-  <%= link_to "+ New post", new_admin_post_path, class: "btn" %>
+<div class="flex flex-wrap gap-4 justify-between items-center mb-6">
+  <h1 class="text-2xl md:text-3xl font-semibold m-0">Posts</h1>
+  <%= link_to "+ New post", new_admin_post_path,
+        class: "inline-block bg-cuko text-cream px-4 md:px-5 py-2 md:py-2.5 rounded-md no-underline text-sm cursor-pointer" %>
 </div>
 
 <% if @posts.none? %>
-  <p style="color:#7A6652;">Belum ada post. <%= link_to "Tulis yang pertama", new_admin_post_path %>.</p>
+  <p class="text-muted">
+    Belum ada post.
+    <%= link_to "Tulis yang pertama", new_admin_post_path, class: "text-terracotta underline" %>.
+  </p>
 <% else %>
-  <table class="posts">
-    <thead>
-      <tr>
-        <th>Title</th>
-        <th>Category</th>
-        <th>Status</th>
-        <th>Updated</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @posts.each do |post| %>
-        <tr>
-          <td><strong><%= post.title %></strong><br><small style="color:#7A6652;"><%= post.slug %></small></td>
-          <td><%= post.category %></td>
-          <td>
-            <% if post.published? %>
-              <span class="badge badge-published">Published</span>
-            <% else %>
-              <span class="badge badge-draft">Draft</span>
-            <% end %>
-          </td>
-          <td><small><%= l(post.updated_at, format: :short) %></small></td>
-          <td style="text-align:right;">
-            <%= link_to "Edit", edit_admin_post_path(post), class: "btn btn-ghost" %>
-            <%= button_to "Delete", admin_post_path(post), method: :delete, class: "btn btn-danger", form: { data: { turbo_confirm: "Yakin hapus \"#{post.title}\"?" }, style: "display:inline;" } %>
-          </td>
+  <div class="overflow-x-auto">
+    <table class="w-full border-collapse text-sm">
+      <thead>
+        <tr class="text-left">
+          <th class="py-3 px-2 border-b border-cuko/10">Title</th>
+          <th class="py-3 px-2 border-b border-cuko/10">Category</th>
+          <th class="py-3 px-2 border-b border-cuko/10">Status</th>
+          <th class="py-3 px-2 border-b border-cuko/10">Updated</th>
+          <th class="py-3 px-2 border-b border-cuko/10"></th>
         </tr>
-      <% end %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <% @posts.each do |post| %>
+          <tr>
+            <td class="py-3 px-2 border-b border-cuko/10">
+              <strong><%= post.title %></strong>
+              <br>
+              <small class="text-muted"><%= post.slug %></small>
+            </td>
+            <td class="py-3 px-2 border-b border-cuko/10"><%= post.category %></td>
+            <td class="py-3 px-2 border-b border-cuko/10">
+              <% if post.published? %>
+                <span class="inline-block text-xs px-2 py-0.5 rounded-full uppercase tracking-wide bg-green-100 text-green-900">Published</span>
+              <% else %>
+                <span class="inline-block text-xs px-2 py-0.5 rounded-full uppercase tracking-wide bg-cream text-muted">Draft</span>
+              <% end %>
+            </td>
+            <td class="py-3 px-2 border-b border-cuko/10">
+              <small><%= l(post.updated_at, format: :short) %></small>
+            </td>
+            <td class="py-3 px-2 border-b border-cuko/10 text-right whitespace-nowrap">
+              <%= link_to "Edit", edit_admin_post_path(post),
+                    class: "inline-block bg-transparent text-ink border border-ink/20 hover:border-ink rounded-md px-3 py-1.5 no-underline text-sm mr-2" %>
+              <%= button_to "Delete", admin_post_path(post), method: :delete,
+                    class: "inline-block bg-terracotta-deep text-cream rounded-md px-3 py-1.5 text-sm cursor-pointer",
+                    form: { data: { turbo_confirm: "Yakin hapus \"#{post.title}\"?" }, class: "inline" } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 <% end %>

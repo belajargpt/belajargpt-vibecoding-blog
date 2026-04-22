@@ -1,7 +1,9 @@
-<footer class="site">
+<footer class="flex flex-wrap justify-between items-center gap-4 py-10 md:py-12 border-t border-cuko/10 text-sm text-muted">
   <div>© <%= Date.current.year %> Pempek Musi. Dibuat dengan cinta di Palembang, disajikan di Tangerang.</div>
-  <div>
-    <a href="<%= whatsapp_url %>" target="_blank" rel="noopener" style="margin-left:20px; color:inherit; text-decoration:none;">WhatsApp</a>
-    <a href="<%= blog_path %>" style="margin-left:20px; color:inherit; text-decoration:none;">Blog</a>
+  <div class="flex gap-5">
+    <%= link_to "WhatsApp", whatsapp_url, target: "_blank", rel: "noopener",
+          class: "text-muted no-underline hover:text-terracotta transition-colors" %>
+    <%= link_to "Blog", blog_path,
+          class: "text-muted no-underline hover:text-terracotta transition-colors" %>
   </div>
 </footer>
