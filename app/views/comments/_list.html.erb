@@ -1,0 +1,10 @@
+<%# locals: (post:) -%>
+<div id="comments-list" class="mt-6">
+  <% if post.comments_count.to_i.zero? %>
+    <div id="comments-empty" class="py-8 text-center text-muted font-serif italic text-lg">
+      Belum ada komentar. Jadi yang pertama cerita.
+    </div>
+  <% else %>
+    <%= render partial: "comments/comment", collection: post.comments.oldest_first, as: :comment %>
+  <% end %>
+</div>

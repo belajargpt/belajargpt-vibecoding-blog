@@ -9,6 +9,7 @@ Rails.application.routes.draw do
 
   get "/blog", to: "blog#index", as: :blog
   get "/blog/:slug", to: "blog#show", as: :blog_post
+  post "/blog/:post_slug/comments", to: "comments#create", as: :post_comments
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

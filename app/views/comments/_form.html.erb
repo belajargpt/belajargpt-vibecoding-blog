@@ -1,0 +1,32 @@
+<%# locals: (post:, comment: Comment.new) -%>
+<div id="comment-form" class="mt-8">
+  <h3 class="font-serif font-normal text-xl md:text-2xl text-cuko mb-4">Tinggalin komentar</h3>
+
+  <%= form_with model: comment, url: post_comments_path(post.slug), local: false, class: "space-y-4" do |f| %>
+    <% if comment.errors.any? %>
+      <div class="bg-terracotta/10 border-l-[3px] border-terracotta px-4 py-3 text-sm text-cuko">
+        <%= comment.errors.full_messages.to_sentence %>
+      </div>
+    <% end %>
+
+    <div>
+      <%= f.label :name, "Nama", class: "block text-sm font-medium text-cuko mb-1" %>
+      <%= f.text_field :name, required: true, maxlength: Comment::NAME_MAX,
+            class: "w-full px-3 py-2 border border-cuko/20 rounded-md bg-cream-soft text-ink focus:outline-none focus:border-terracotta" %>
+    </div>
+
+    <div>
+      <%= f.label :body, "Komentar", class: "block text-sm font-medium text-cuko mb-1" %>
+      <%= f.text_area :body, rows: 4, required: true, maxlength: Comment::BODY_MAX,
+            placeholder: "Tanya pesanan? Langsung ke WhatsApp ya 👇",
+            class: "w-full px-3 py-2 border border-cuko/20 rounded-md bg-cream-soft text-ink focus:outline-none focus:border-terracotta leading-relaxed" %>
+    </div>
+
+    <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
+      <label>Website <%= f.text_field :website_url, tabindex: -1, autocomplete: "off" %></label>
+    </div>
+
+    <%= f.submit "Kirim komentar",
+          class: "inline-block bg-terracotta text-cream px-5 py-2.5 rounded-full text-sm font-semibold tracking-wide cursor-pointer hover:bg-cuko transition-colors" %>
+  <% end %>
+</div>

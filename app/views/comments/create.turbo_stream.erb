@@ -1,0 +1,23 @@
+<% if @comment.persisted? %>
+  <% if @post.comments_count == 1 %>
+    <%= turbo_stream.update "comments-list" do %>
+      <%= render "comments/comment", comment: @comment %>
+    <% end %>
+  <% else %>
+    <%= turbo_stream.append "comments-list" do %>
+      <%= render "comments/comment", comment: @comment %>
+    <% end %>
+  <% end %>
+
+  <%= turbo_stream.update "comment-form" do %>
+    <%= render "comments/form", post: @post, comment: Comment.new %>
+  <% end %>
+
+  <%= turbo_stream.update "comments-heading" do %>
+    Komentar (<%= @post.comments_count %>)
+  <% end %>
+<% else %>
+  <%= turbo_stream.update "comment-form" do %>
+    <%= render "comments/form", post: @post, comment: @comment %>
+  <% end %>
+<% end %>
