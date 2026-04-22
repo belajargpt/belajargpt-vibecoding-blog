@@ -29,6 +29,11 @@
           <%= link_to admin_comments_path,
                 class: "text-ink no-underline hover:text-terracotta inline-flex items-center gap-1.5" do %>
             Komentar
+            <% if unread_comments_count > 0 %>
+              <span class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-terracotta text-cream text-[0.7rem] font-semibold leading-none">
+                <%= unread_comments_count %>
+              </span>
+            <% end %>
           <% end %>
           <%= link_to root_path, target: "_blank", rel: "noopener",
                 class: "text-ink no-underline hover:text-terracotta" do %>

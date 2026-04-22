@@ -60,5 +60,49 @@ module Admin
       delete admin_comment_path(@comment)
       assert_equal 0, @post.reload.comments_count
     end
+
+    test "admin nav shows unread badge when last_seen is nil and comments exist" do
+      sign_in_as(@user)
+      assert_nil @user.reload.last_seen_comments_at
+
+      get admin_posts_path
+      assert_response :success
+      assert_select "a[href=?]", admin_comments_path do
+        assert_select "span", text: @post.comments.count.to_s
+      end
+    end
+
+    test "admin nav hides badge when no new comments since last_seen" do
+      sign_in_as(@user)
+      @user.update!(last_seen_comments_at: 1.hour.from_now)
+
+      get admin_posts_path
+      assert_response :success
+      assert_select "a[href=?]", admin_comments_path do
+        assert_select "span", false, "expected no badge span"
+      end
+    end
+
+    test "admin nav badge counts only comments after last_seen" do
+      sign_in_as(@user)
+      @comment.update_column(:created_at, 2.hours.ago)
+      @user.update!(last_seen_comments_at: 30.minutes.ago)
+      @post.comments.create!(name: "Late", body: "baru", created_at: 10.minutes.ago)
+
+      get admin_posts_path
+      assert_response :success
+      assert_select "a[href=?]", admin_comments_path do
+        assert_select "span", text: "1"
+      end
+    end
+
+    test "visiting admin comments resets unread badge" do
+      sign_in_as(@user)
+      get admin_comments_path
+      get admin_posts_path
+      assert_select "a[href=?]", admin_comments_path do
+        assert_select "span", false
+      end
+    end
   end
 end
