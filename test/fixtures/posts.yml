@@ -1,0 +1,2 @@
+# Fixtures intentionally empty. Tests construct posts inline with
+# Post.create! so rich text body and hero image attachments stay realistic.
