@@ -44,4 +44,43 @@ class BlogControllerTest < ActionDispatch::IntegrationTest
     get blog_post_path("nonexistent-slug")
     assert_response :not_found
   end
+
+  test "show renders comments section with empty state when no comments" do
+    post = create_published(title: "Empty Comments Post")
+    get blog_post_path(post.slug)
+    assert_response :success
+    assert_select "section#comments"
+    assert_select "h2#comments-heading", /Komentar \(0\)/
+    assert_select "#comments-empty", /Belum ada komentar/
+    assert_select "#comment-form form"
+    assert_select "input[name=?]", "comment[name]"
+    assert_select "textarea[name=?]", "comment[body]"
+    assert_select "input[name=?]", "comment[website_url]"
+  end
+
+  test "show renders existing comments oldest-first" do
+    post = create_published(title: "With Comments Post")
+    post.comments.create!(name: "Anna", body: "Enak banget!", created_at: 2.days.ago)
+    post.comments.create!(name: "Budi", body: "Mantap resepnya.", created_at: 1.day.ago)
+
+    get blog_post_path(post.slug)
+    assert_response :success
+    assert_select "h2#comments-heading", /Komentar \(2\)/
+    assert_select "#comments-list article", count: 2
+    assert_no_match(/comments-empty/, response.body)
+
+    article_texts = css_select("#comments-list article").map(&:text)
+    assert article_texts[0].include?("Anna"), "expected oldest comment (Anna) to render first"
+    assert article_texts[1].include?("Budi")
+  end
+
+  test "show escapes HTML in commenter name and body" do
+    post = create_published(title: "XSS Guard Post")
+    post.comments.create!(name: "<script>alert(1)</script>", body: "<img onerror=x>")
+
+    get blog_post_path(post.slug)
+    assert_response :success
+    assert_no_match(/<script>alert/, response.body)
+    assert_no_match(/<img onerror/, response.body)
+  end
 end
