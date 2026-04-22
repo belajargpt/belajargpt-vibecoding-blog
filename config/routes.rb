@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   namespace :admin do
     root "posts#index"
     resources :posts, except: :show
+    resources :comments, only: %i[ index destroy ]
   end
 
   get "/blog", to: "blog#index", as: :blog

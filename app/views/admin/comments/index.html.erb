@@ -1,0 +1,41 @@
+<% content_for :title, "Komentar — Pempek Musi Admin" %>
+
+<header class="mb-6">
+  <h1 class="font-serif font-normal text-3xl md:text-4xl text-cuko">Komentar</h1>
+  <p class="text-sm text-muted mt-1">
+    Total <%= @comments.size %>. Hapus yang spam atau nggak pantes.
+  </p>
+</header>
+
+<% if @comments.any? %>
+  <div class="space-y-3">
+    <% @comments.each do |comment| %>
+      <article class="border border-cuko/10 rounded-md p-4 bg-cream-soft">
+        <header class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+          <strong class="font-semibold text-cuko"><%= comment.name %></strong>
+          <span class="text-xs text-muted">
+            di <%= link_to comment.post.title, blog_post_path(comment.post.slug), target: "_blank", rel: "noopener",
+                    class: "text-terracotta hover:underline" %>
+          </span>
+          <span class="text-xs text-muted ml-auto"><%= l(comment.created_at, format: :long) %></span>
+        </header>
+
+        <div class="text-sm text-ink leading-relaxed whitespace-pre-line mb-3">
+          <%= comment.body %>
+        </div>
+
+        <footer class="flex items-center justify-between text-xs text-muted">
+          <span>IP: <%= comment.ip_address.presence || "—" %></span>
+          <%= button_to "Hapus", admin_comment_path(comment),
+                method: :delete,
+                data: { turbo_confirm: "Yakin hapus komentar ini?" },
+                class: "bg-transparent text-terracotta border border-terracotta/40 hover:bg-terracotta hover:text-cream rounded-md px-3 py-1.5 text-xs cursor-pointer" %>
+        </footer>
+      </article>
+    <% end %>
+  </div>
+<% else %>
+  <div class="py-16 text-center text-muted font-serif italic text-lg">
+    Belum ada komentar sama sekali.
+  </div>
+<% end %>

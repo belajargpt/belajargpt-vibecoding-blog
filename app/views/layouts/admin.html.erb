@@ -26,6 +26,10 @@
                 class: "font-semibold text-terracotta no-underline" %>
           <%= link_to "Posts", admin_posts_path,
                 class: "text-ink no-underline hover:text-terracotta" %>
+          <%= link_to admin_comments_path,
+                class: "text-ink no-underline hover:text-terracotta inline-flex items-center gap-1.5" do %>
+            Komentar
+          <% end %>
           <%= link_to root_path, target: "_blank", rel: "noopener",
                 class: "text-ink no-underline hover:text-terracotta" do %>
             View site ↗

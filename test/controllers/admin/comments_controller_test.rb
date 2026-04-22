@@ -1,0 +1,64 @@
+require "test_helper"
+
+module Admin
+  class CommentsControllerTest < ActionDispatch::IntegrationTest
+    setup do
+      @user = users(:one)
+      @post = Post.create!(title: "With Comments", excerpt: "x", category: "cerita", body: "<p>body</p>")
+      @comment = @post.comments.create!(name: "Bu Rina", body: "Enak banget.")
+    end
+
+    test "unauthenticated index redirects to login" do
+      get admin_comments_path
+      assert_redirected_to new_session_path
+    end
+
+    test "unauthenticated destroy redirects to login" do
+      assert_no_difference -> { Comment.count } do
+        delete admin_comment_path(@comment)
+      end
+      assert_redirected_to new_session_path
+    end
+
+    test "authenticated index renders newest-first" do
+      sign_in_as(@user)
+      Comment.delete_all
+      @post.update_column(:comments_count, 0)
+      older = @post.comments.create!(name: "A", body: "old", created_at: 2.days.ago)
+      newer = @post.comments.create!(name: "B", body: "new", created_at: 1.hour.ago)
+
+      get admin_comments_path
+      assert_response :success
+      assert_select "h1", /Komentar/
+      assert_select "article", count: 2
+
+      ids_in_order = response.body.scan(/admin\/comments\/(\d+)/).flatten.uniq.map(&:to_i)
+      assert_equal newer.id, ids_in_order.first, "expected newest comment first"
+    end
+
+    test "index updates last_seen_comments_at on current user" do
+      sign_in_as(@user)
+      assert_nil @user.reload.last_seen_comments_at
+
+      freeze_time do
+        get admin_comments_path
+        assert_in_delta Time.current.to_f, @user.reload.last_seen_comments_at.to_f, 1.0
+      end
+    end
+
+    test "destroy removes the comment" do
+      sign_in_as(@user)
+      assert_difference -> { Comment.count }, -1 do
+        delete admin_comment_path(@comment)
+      end
+      assert_redirected_to admin_comments_path
+    end
+
+    test "destroy decrements post counter_cache" do
+      sign_in_as(@user)
+      assert_equal 1, @post.reload.comments_count
+      delete admin_comment_path(@comment)
+      assert_equal 0, @post.reload.comments_count
+    end
+  end
+end
